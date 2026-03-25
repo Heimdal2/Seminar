@@ -1,0 +1,54 @@
+\section{Motivation}
+Topological data analysis studies the topological
+properties of data e.g. homology. To do this we need some
+way of taking a point cloud $P\subset X$, whose
+topology is rather boring, and make a topological space
+that captures more accurately it's "shape". Some ways of
+doing this is by constructing the \textbf{Rips-complex} of
+a point cloud
+\begin{definition}
+  Let $X$ be metric space with metric $d$, then
+  $P\subset\Rbb^d$ be some point cloud and $\eps\geq 0$.
+  The Rips-complex of $P$ at the scale $\eps$ is
+  \[\Rcal_\eps(P) = \bset{Q\subset P}{\diam_d
+  Q\leq\epsilon}.\]
+\end{definition}
+
+This let's us make simplicial complexes that gives
+approximations of how the data looks like.
+
+\begin{example}
+Here is an easy example of the Rips filtration of a point
+cloud.
+\begin{minipage}[t]{0.3\columnwidth}
+    \centering
+    \input{./tikz/rips1.tex}
+    \captionof{figure}{$\eps=0$}%
+\end{minipage}%
+\begin{minipage}[t]{0.3\columnwidth}
+    \centering
+    \input{./tikz/rips2.tex}
+    \captionof{figure}{$\eps=\frac{1}{2}r$}%
+\end{minipage}%
+\begin{minipage}[t]{0.3\columnwidth}
+    \centering
+    \input{./tikz/rips3.tex}
+    \captionof{figure}{$\eps=r$}%
+\end{minipage}
+\end{example}
+
+From this we get vector spaces which are the homology
+groups with coefficients in some field. This approach is
+stable w.r.t. noisy data, however, it is not stable w.r.t.
+outliers. It is also not good at detecting the density
+around points in the point cloud. Therefore we introduce
+\textbf{subdivision bifiltration} in which we subdivide
+the complex barycentrically and then filter through the
+poset $\Nbb^\op\times\Rbbnn$. Doing this on the
+Rips-complex gives what we call the
+\textbf{subdivision-Rips} filtration of some point cloud.
+This however is hard to implement practically as the
+complexes become very complex. Therefore we want to find
+some way of making approximations of these complexes,
+which the main result of today does.
+

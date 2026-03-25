@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.75]
+	\begin{pgfonlayer}{foreground}
+		\node [circle,fill,inner sep=1.5pt,label=below:$\textbf{12}$] (1) at (1, 0) {};
+		\node [circle,fill,inner sep=1.5pt,label=above:$\textbf{23}$] (3) at (2, 1) {};
+		\node [circle,fill,inner sep=1.5pt,label=above:$\textbf{34}$] (5) at (1, 2) {};
+		\node [circle,fill,inner sep=1.5pt,label=below:$\textbf{14}$] (7) at (0, 1) {};
+		\node [circle,fill,inner sep=1.5pt,label=above:$\textbf{13}$] (8) at (1, 1) {};
+		\node [circle,fill,inner sep=1.5pt,label=left:$\textbf{134}$] (9) at (0.5, 1.5) {};
+		\node [circle,fill,inner sep=1.5pt,label=right:$\textbf{123}$] (10) at (1.5, 0.5) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{foreground}
+		\draw (7.center) to (9.center);
+		\draw (9.center) to (5.center);
+		\draw (9.center) to (8.center);
+		\draw (3.center) to (10.center);
+		\draw (10.center) to (8.center);
+		\draw (10.center) to (1.center);
+	\end{pgfonlayer}
+\end{tikzpicture}
+

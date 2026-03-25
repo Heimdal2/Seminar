@@ -1,0 +1,52 @@
+\section{Simplicial Complexes}
+A simplicial complex is a pair $(K,V)$ where $K\subset
+P(V)$ such that if $\sigma\in K$ and $\tau\subset\sigma$,
+then $\tau\in K$, also for every $v\in V$ we must have
+that $\{v\}\in K$. The set $V$ is called the vertex set of
+$K$ and the elements of $K$ are called simplices (singular
+simplex). Unless the vertex set is important to specify
+we'll resort to writing $K := (K,V)$
+
+\begin{example}
+  The simplicial complex $K
+  = \{\{1\},\{2\},\{3\},\{4\},\{1,2\},\{1,3\},\{1,4\},\{2,3\},\{1,2,3\}\}$
+  \begin{minipage}[t]{\columnwidth}
+    \centering
+    \input{./tikz/SimpKomp.tex}
+    \captionof{figure}{Et simplisielt kompleks}%
+\end{minipage}%
+\end{example}
+
+A simplicial complex can be associated with a topological
+space via the geometric realization, however we will not
+use this to much other than being able to talk about
+contractible complexes, homotopy equivalence and
+homotopic functions between complexes.
+
+\begin{definition}[maps of simplicial complexes]
+  A map $f: K\to L$ of simplicial complexes $(K,V_K)$ and
+  $(L,V_L)$ is a map $f: V_K\to V_L$ such that if
+  $\sigma\in K$, then the image $f(\sigma)\in L$. 
+\end{definition}
+
+Given a simplicial complex $K$ with some $\sigma\in K$ we
+define
+
+\[\bar\sigma = \bset{\tau\in K}{\tau\subset\sigma}\]
+
+\begin{definition}
+  Let $(K,V)$ be a simplicial complex and let $V'\subset
+  V$, then the complex restricted to $V'$ is defined as
+  \[K\vert_{V'} = \bset{\sigma\in K}{\sigma\subset V'}\]
+\end{definition}
+
+
+(\textbf{Dette bør la stå})
+\begin{lemma}[Contiguity]\ref{Contiguity}
+  Let $K$ and $L$ be simplicial complexes and let $f,g:
+  K\to L$ be maps of simplicial complexes. Given some
+  $\sigma\in K$, if $f(\sigma)\cup g(\sigma)\in L$ then
+  the geometric realization of $f$ is homotopic to the
+  realization of $g$
+  \[|f|\simeq |g|\]
+\end{lemma}

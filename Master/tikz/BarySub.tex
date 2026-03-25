@@ -1,0 +1,57 @@
+\begin{tikzpicture}[scale=1.2]
+
+\begin{pgfonlayer}{foreground}
+% Vertices
+\node (1) at (0,0) [circle,fill,inner sep=1.5pt,label=below:$\textbf{1}$] {};
+\node (2) at (2,0) [circle,fill,inner sep=1.5pt,label=below:$\textbf{2}$] {};
+\node (3) at (1,1.5) [circle,fill,inner sep=1.5pt,label=above:$\textbf{3}$] {};
+\node (4) at (-1.5,1) [circle,fill,inner sep=1.5pt,label=left:$\textbf{4}$] {};
+\node (12) at (1,0) [circle,fill,inner sep=1.5pt,label=below:$\textbf{12}$] {};
+\node (13) at (0.5,0.75) [circle,fill,inner sep=1.5pt,label=left:$\textbf{13}$] {};
+\node (14) at (-0.75,0.5) [circle,fill,inner sep=1.5pt,label=below:$\textbf{14}$] {};
+\node (23) at (1.5,0.75) [circle,fill,inner sep=1.5pt,label=right:$\textbf{23}$] {};
+\node (123) at (1,0.5) [circle,fill,inner sep=1.5pt,label=right:$\textbf{123}$] {};
+\end{pgfonlayer}
+
+
+\begin{pgfonlayer}{background}
+% Filled triangles
+\fill[gray!30] (1.center) -- (12.center) -- (123.center) -- cycle;
+
+\fill[gray!30] (1.center) -- (13.center) -- (123.center) -- cycle;
+
+\fill[gray!30] (3.center) -- (13.center) -- (123.center) -- cycle;
+
+\fill[gray!30] (3.center) -- (23.center) -- (123.center) -- cycle;
+
+\fill[gray!30] (2.center) -- (23.center) -- (123.center) -- cycle;
+
+\fill[gray!30] (2.center) -- (12.center) -- (123.center) -- cycle;
+
+\end{pgfonlayer}
+
+\begin{pgfonlayer}{foreground}
+% Edges of triangles
+\draw (1) -- (12);
+\draw (12) -- (123);
+\draw (1) -- (123);
+
+\draw (1) -- (13);
+\draw (13) -- (123);
+
+\draw (3) -- (13);
+\draw (3) -- (123);
+
+\draw (3) -- (23);
+\draw (23) -- (123);
+
+\draw (2) -- (23);
+\draw (2) -- (123);
+
+\draw (2) -- (12);
+
+% Edge {1,4}
+\draw (1) -- (14);
+\draw (14) -- (4);
+\end{pgfonlayer}
+\end{tikzpicture}

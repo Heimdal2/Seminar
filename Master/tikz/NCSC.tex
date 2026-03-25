@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=0.5]
+  \begin{pgfonlayer}{foreground}
+    \node (5) at (2,0) [circle,fill,inner sep=1.5pt,label=below:$1$] {};
+    \node (4) at (1,1.73) [circle,fill,inner sep=1.5pt,label=right:$2$] {};
+    \node (3) at (-1,1.73) [circle,fill,inner sep=1.5pt,label=left:$3$] {};
+    \node (2) at (-2,0) [circle,fill,inner sep=1.5pt,label=left:$4$] {};
+    \node (1) at (-1,-1.73) [circle,fill,inner sep=1.5pt,label=below:$5$] {};
+    \node (6) at (1,-1.73) [circle,fill,inner sep=1.5pt,label=below:$6$] {};
+
+    \draw (1) -- (2);
+    \draw (1) -- (3);
+    \draw (1) -- (5);
+    \draw (1) -- (6);
+    
+    \draw (2) -- (3);
+    \draw (2) -- (4);
+    \draw (2) -- (6);
+
+    \draw (3) -- (4);
+    \draw (3) -- (5);
+
+    \draw (4) -- (5);
+    \draw (4) -- (6);
+    
+    \draw (5) -- (6);
+  \end{pgfonlayer}
+
+  \begin{pgfonlayer}{background}
+    \filldraw[fill=blue!30, opacity=0.35] (1.center)--(2.center)--(3.center)--cycle;
+    \filldraw[fill=red!30, opacity=0.35] (2.center)--(3.center)--(4.center)--cycle;
+    \filldraw[fill=green!30, opacity=0.35] (3.center)--(4.center)--(5.center)--cycle;
+    \filldraw[fill=purple!30, opacity=0.35] (4.center)--(5.center)--(6.center)--cycle;
+    \filldraw[fill=yellow!30, opacity=0.35] (6.center)--(2.center)--(1.center)--cycle;
+    \filldraw[fill=orange!30, opacity=0.35] (1.center)--(5.center)--(6.center)--cycle;
+  \end{pgfonlayer}
+\end{tikzpicture}

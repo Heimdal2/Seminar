@@ -1,0 +1,61 @@
+\section{Nerves of Families of Sets}
+Given a family of sets $U = (U_i)_{i\in I}$ with $I$ some
+indexing set. The nerve of $U$ is defined as
+\[N(U) = \bset{J\subset I}{\bigcap_{j\in
+J}U_j\neq\empty}\]
+This family of sets is usually some sort of cover of a
+topological space. In this talk we consider covers of
+simplicial complexes.
+
+\begin{definition}
+  Given a simplicial complex $K$, a cover of $K$ is
+  a collection of complexes $(K_i)_{i\in I}$ such that
+  \[\bigcup_{i\in I} K_i = K\]
+\end{definition}
+
+Certain covers have nicer properties than others
+
+\begin{theorem}[Borsuk's nerve theorem (from Wiki)]
+  Let $\Kbld = (K_i)_{i\in I}$ be a cover of a complex $K$ such
+  that for any nonempty $J\subset I$ the intersection
+  \[\bigcap_{j\in J} K_j\]
+  is either empty or contractible (contractible
+  realization). Then $N(\Kbld)\simeq K$ (again as
+  realizations).
+\end{theorem}
+
+We call the covers described in the nerve theorem as good
+(The definition of a good cover may vary slightly when
+considering different nerve theorems.)
+
+\begin{example}
+  Here is an example of Borsuk's theorem
+\\\\
+  \begin{minipage}[h]{0.3\columnwidth}
+    \centering
+    \input{./tikz/Nerve/SimpComp.tex}
+    \captionof{figure}{The original complex}
+  \end{minipage}%
+  \begin{minipage}[h]{0.3\columnwidth}
+    \centering
+    \input{./tikz/Nerve/Cover.tex}
+    \captionof{figure}{The cover of the complex}
+  \end{minipage}%
+  \begin{minipage}[h]{0.3\columnwidth}
+    \centering
+    \input{./tikz/Nerve/Nerve.tex}
+    \captionof{figure}{The nerve of the cover}
+  \end{minipage}%
+\end{example}
+
+
+(\textbf{Følgende burde stå gjennom resten av seminaret})
+\begin{lemma}[Induced maps of nerves]\ref{NerveMap}
+  Given families of sets $U = (U_i)_{i\in I}$ and $V
+  = (V_j)_{j\in J}$, a function $f: I\to J$ induces a map
+  of the nerves $N(f): N(U)\to N(V)$ sending
+  $\{i_0,\dots,i_k\}\mapsto
+  \{f(i_0),\dots,f(i_n)\}$ if, given $U_{i_0}\cap\dots\cap
+  U_{i_k}\neq\emptyset$, then $V_{f(i_0)}\cap\dots\cap
+  V_{f(i_k)}\neq\emptyset$.
+\end{lemma}

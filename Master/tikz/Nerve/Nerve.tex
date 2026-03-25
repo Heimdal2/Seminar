@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=1]
+  \begin{pgfonlayer}{foreground}
+    \node (K2) at (0,0) [circle,fill,inner sep=1.5pt,label=below:$K_2$] {};
+    \node (K1) at (2,0) [circle,fill,inner sep=1.5pt,label=below:$K_1$] {};
+    \node (K3) at (2,2) [circle,fill,inner sep=1.5pt,label=right:$K_3$] {};
+    \node (K4) at (0,2) [circle,fill,inner sep=1.5pt,label=left:$K_4$] {};
+
+    \draw (K1) -- (K2);
+    \draw (K1) -- (K3);
+    \draw (K2) -- (K4);
+    \draw (K3) -- (K4);
+  \end{pgfonlayer}
+\end{tikzpicture}

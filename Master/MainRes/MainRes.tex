@@ -1,0 +1,136 @@
+\section{The Main Complex Constructions}
+Let $K$ be a simplicial complex, let
+
+\[\Ucal K = \bset{\Sigma\subset
+K}{\bigcup_{\sigma\in\Sigma}\sigma\in K}\]
+
+The vertex set of $\Ucal K$ is therefore $K$. We make
+a filtration of $\Ucal K$ in the following way. Let
+$k\in\Nbb$ define $K_k = \bset{\sigma\in K}{|\sigma|\geq
+k}$, then we restrict to get
+
+\[F_k\Ucal K = \Ucal K\vert_{K_k} = \bset{\Sigma\in \Ucal K}{\Sigma\subset K_k}\]
+\[= \bset{\Sigma\subset
+K}{\bigcup_{\sigma\in\Sigma}\sigma\in K,
+\sigma\in\Sigma\implies|\sigma|\geq k}\]
+
+We can do the same for the barycentric subdivision $\bsd
+K$ and call it $F_k\bsd K$.
+
+An important result other than the main one is that
+$F_k\Ucal K$ is a nerve of a family of sets.
+Consider the set $U_K = (\bar\sigma)_{\sigma\in K_k}$, then
+$F_k\Ucal K\simeq N(U)$. This makes it easy to make
+approximations of $F_k\bsd K$ since we need only specify
+a function of the indexing sets of the set families which
+induces a map of the nerves, instead of making maps
+directly between the complexes. We can then get a map back
+from $F_k\Ucal K$ to $F_k\bsd K$ by the main result of
+today.
+
+\begin{lemma}\ref{lemma1}
+  A lemma
+\end{lemma}
+
+\begin{theorem}[Main result]
+  $F_k\Ucal K\simeq F_k\bsd K$.
+\end{theorem}
+\begin{proof}
+  We start by considering $K_k$ as a poset, then Lemma
+  \ref{lemma} says that $\Delta(K_k) \simeq N(U)$ where $U
+  = (U_\sigma)_{\sigma\in K_k}$ where $U_\sigma
+  = \bset{\tau\in K_k}{\tau\subset\sigma}$. We also
+  observe that $F_k\bsd K = \Delta(K_k)$, therefore we
+  have that $F_k\bsd K\simeq N(U)$, therefore it suffices
+  to show that $N(U)\simeq F_k\Ucal K$. We can cover
+  $F_k\Ucal K$ by its own simplices $V
+  = (\bar\Sigma)_{\Sigma\in F_k\Ucal K}$ this is a good
+  cover of $F_k\Ucal K$, therefore $N(V)\simeq F_k\Ucal
+  K$. It suffices then to show that $N(U)\simeq N(V)$. We
+  define maps $\p:K_k\to F_k\Ucal K$ and $\psi: F_k\Ucal
+  K\to K_k$ by $\p(\sigma) = U_\sigma$ and $\psi(\Sigma)
+  = \bigcup_{\sigma\in\Sigma}\sigma$. We show that these
+  maps induce maps of the nerves and their compositions
+  are contiguous with the identities on $N(U)$ and $N(V)$.
+  Let $U_{\sigma_1}\cap\dots\cap U_{\sigma_n}\neq\emptyset$
+  we show that
+  $\bar{U}_{\sigma_1}\cap\dots\cap\bar{U}_{\sigma_n}\neq\emptyset$.
+  This is because 
+  \[\bar{U}_{\sigma_1}\cap\dots\cap\bar{U}_{\sigma_n}
+  = \overline{U_{\sigma_1}\cap\dots\cap
+  U_{\sigma_n}}\neq\emptyset.\]
+  This means that $\p$ induces a map $N(\p)$ of the
+  nerves. (MAY SKIP?) Now we let
+  $\bar\Sigma_1\cap\dots\cap\bar\Sigma_n\neq\emptyset$, we
+  show that
+  \[U_{\bigcup\limits_{\sigma\Sigma_1}\sigma}\cap\dots\cap
+  U_{\bigcup\limits_{\sigma\Sigma_n}\sigma}\neq\emptyset\]
+  Let $\Tcal\in\bar\Sigma_1\cap\dots\cap\bar\Sigma_n$.
+  Then $\Tcal\subset\Sigma_i$ for $i=1,\dots,n$, therefore
+  \[\bigcup_{\tau\in\Tcal}\tau\subset\bigcup_{\sigma\in\Sigma_i}\sigma\]
+  \[\implies \bigcup_{\tau\in\Tcal}\tau\in U_{\bigcup\limits_{\sigma\Sigma_i}\sigma}\]
+  Therefore it's in the intersection, so it's non-empty
+  and $\psi$ induces the map $N(\psi)$.
+  Lastly we show that $|N(\psi)\circ
+  N(\p)|\simeq|\id_{N(U)}|$ and likewise $|N(\p)\circ
+  N(\psi)|\simeq |\id_{N(V)}|$. The map $|N(\psi)\circ
+  N(\p)|$ is trivially homotopic to the identity since it
+  is the identity. Let $\{\Sigma_1,\dots,\Sigma_n\}\in
+  N(V)$. We show that 
+  \[N(\p)\circ
+  N(\psi)(\{\Sigma_1,\dots,\Sigma_n\})\cup\{\Sigma_1,\dots,\Sigma_n\}\in
+  N(V).\]
+  This is the same as showing that
+  \[\bar\Sigma_1\cap\dots\cap\bar\Sigma_n\cap
+  \overline{U_{\bigcup\limits_{\sigma\in\Sigma_1}\sigma}}\cap\dots\cap
+  \overline{U_{\bigcup\limits_{\sigma\in\Sigma_n}\sigma}}\neq\emptyset\]
+  This is true since for any $\Sigma\in F_k\Ucal K$ we
+  have $\Sigma\subset
+  U_{\bigcup\limits_{\sigma\in\Sigma}\sigma}$, and since
+  $\bar\sigma\cap\bar\tau = \overline{\sigma\cap\tau}$ the
+  intersection reduces to
+  \[\bar\Sigma_1\cap\dots\cap\bar\Sigma_n\neq\emptyset\]
+  Therefore $|N(\p)\circ N(\psi)|\simeq|\id_{N(V)}|$.
+  Therefore $F_k\bsd K = \Delta(K_k)\simeq N(U)\simeq
+  N(V)\simeq F_k\Ucal K$ or $F_k\bsd K\simeq F_k\Ucal K$.
+\end{proof}
+
+\begin{example}
+  Here is a contractible case:
+
+  \begin{minipage}[t]{0.3\columnwidth}
+    \centering
+    \input{./tikz/SimpComp2}
+    \captionof{figure}{The original compleks}
+\end{minipage}%
+\begin{minipage}[t]{0.3\columnwidth}
+    \centering
+    \input{./tikz/FiltBarySimpComp}
+    \captionof{figure}{$F_2\bsd K$}
+\end{minipage}%
+\begin{minipage}[t]{0.3\columnwidth}
+    \centering
+    \input{./tikz/FiltUComp}
+    \captionof{figure}{$F_2\Ucal K$}
+\end{minipage}%
+\end{example}
+
+\begin{example}
+  Here is a non-contractible case:
+
+  \begin{minipage}[t]{0.3\columnwidth}
+    \centering
+    \input{./tikz/NCSC}
+    \captionof{figure}{A non-contractible compleks}
+\end{minipage}%
+\begin{minipage}[t]{0.3\columnwidth}
+    \centering
+    \input{./tikz/FBC}
+    \captionof{figure}{$F_2\bsd K$}
+\end{minipage}%
+\begin{minipage}[t]{0.3\columnwidth}
+    \centering
+    \input{./tikz/FUC}
+    \captionof{figure}{$F_2\Ucal K$}
+\end{minipage}
+\end{example}

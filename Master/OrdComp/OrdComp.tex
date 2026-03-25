@@ -1,0 +1,31 @@
+\section{Partially ordered set}
+Given a set $P$ a partial order on $P$ is a relation
+usually written $\leq$ such that
+\begin{itemize}
+  \item It is reflexive, given some $x\in P$, then $x\leq y$
+  \item It is antisymmetric, if $x\leq y$ and $y\leq x$,
+    then $x=y$
+  \item It is transitive, if $x\leq y$ and $y\leq z$, then
+    $x\leq z$.
+\end{itemize}
+
+additionally a totally ordered set $Q$ is a partially
+ordered set such that either $x\leq y$ or $y\leq x$ for
+every $x,y\in Q$.
+
+\section{Order Complex}
+Given a partially ordered set $P$, the order complex of
+$P$ is defined to be
+\[\Delta(P) = \bset{Q\subset P}{\text{$Q$ is totally
+ordered}}\]
+
+\begin{example}
+  Let $P = \{a,b,c,d\}$ with $a\leq b$, $a\leq c$ and
+  $b\leq d$.
+
+  \begin{figure}[h]
+    \centering
+    \input{./tikz/OrdComp.tex}
+    \caption{The order complex of $P$}
+  \end{figure}
+\end{example}

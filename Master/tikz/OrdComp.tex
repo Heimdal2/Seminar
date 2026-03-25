@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=1]
+
+\begin{pgfonlayer}{foreground}
+% Vertices
+\node (a) at (0,0) [circle,fill,inner sep=1.5pt,label=below:$a$] {};
+\node (b) at (2,0) [circle,fill,inner sep=1.5pt,label=below:$b$] {};
+\node (c) at (-1.5,1) [circle,fill,inner sep=1.5pt,label=left:$c$] {};
+\node (d) at (1,1.5) [circle,fill,inner sep=1.5pt,label=above:$d$] {};
+\end{pgfonlayer}
+
+\begin{pgfonlayer}{background}
+% Filled triangle {1,2,3}
+\fill[gray!30] (a.center) -- (b.center) -- (d.center) -- cycle;
+\end{pgfonlayer}
+
+\begin{pgfonlayer}{foreground}
+% Edges of triangle
+\draw (a) -- (b);
+\draw (b) -- (d);
+\draw (d) -- (a);
+
+% Edge {1,4}
+\draw (a) -- (c);
+\end{pgfonlayer}
+
+\end{tikzpicture}

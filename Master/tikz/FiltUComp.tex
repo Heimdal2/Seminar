@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=0.75]
+\begin{pgfonlayer}{foreground}
+    \node (123) at (0,0) [circle,fill,inner sep=1.5pt,label=below:$\textbf{123}$] {};
+    \node (23) at (2,0) [circle,fill,inner sep=1.5pt,label=below:$\textbf{23}$] {};
+    \node (12) at (2,0.5) [circle,fill,inner sep=1.5pt,label=right:$\textbf{12}$] {};
+    \node (13) at (1,1.75) [circle,fill,inner sep=1.5pt,label=left:$\textbf{13}$] {};
+    \node (14) at (2,3.5) [circle,fill,inner sep=1.5pt,label=above:$\textbf{14}$] {};
+    \node (34) at (1.2,4) [circle,fill,inner sep=1.5pt,label=above:$\textbf{34}$] {};
+    \node (134) at (0,3.3) [circle,fill,inner sep=1.5pt,label=above:$\textbf{134}$] {};
+\end{pgfonlayer}
+
+\begin{pgfonlayer}{foreground}
+    \draw[dashed] (123.center) -- (12.center);
+    \draw (123.center) -- (23.center);
+    \draw (23.center) -- (12.center);
+    \draw (123.center) -- (13.center);
+    \draw (13.center) -- (12.center);
+    \draw (13.center) -- (23.center);
+    \draw (13.center) -- (134.center);
+    \draw[dashed] (13.center) -- (34.center);
+    \draw (13.center) -- (14.center);
+    \draw (134.center) -- (34.center);
+    \draw (14.center) -- (34.center);
+    \draw (134.center) -- (14.center);
+\end{pgfonlayer}
+
+\begin{pgfonlayer}{background}
+    \fill[gray!30] (123.center) -- (23.center) -- (12.center) -- (13.center) -- cycle;
+    \fill[gray!50] (123.center) -- (12.center) -- (23.center) -- cycle;
+    \fill[gray!30] (13.center) -- (134.center) -- (34.center) -- (14.center) -- cycle;
+    \fill[gray!50] (134.center) -- (34.center) -- (14.center) -- cycle;
+    
+\end{pgfonlayer}
+
+\end{tikzpicture}
+
